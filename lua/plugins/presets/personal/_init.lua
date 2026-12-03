@@ -11,7 +11,7 @@ return {
 
   -- { import = "plugins.extras.lsp" },
 
-  { import = "plugins.extras.coding.blink" },
+  -- { import = "plugins.extras.coding.blink" },
   -- { import = "plugins.extras.coding.colorful_menu" },
   -- { import = "plugins.extras.coding.neogen" },
   -- { import = "plugins.extras.coding.supermaven" },
@@ -40,7 +40,7 @@ return {
   -- { import = "plugins.extras.ui.treesitter_context" },
 
   -- { import = "plugins.extras.util.bloat" },
-  { import = "plugins.extras.util.cloak" },
+  -- { import = "plugins.extras.util.cloak" },
   { import = "plugins.extras.util.emoji" },
   { import = "plugins.extras.util.git_messenger" },
   -- { import = "plugins.extras.util.harpoon" },

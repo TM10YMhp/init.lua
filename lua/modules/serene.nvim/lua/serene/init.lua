@@ -89,7 +89,7 @@ function M.set_groups()
     PmenuThumb       = { link = "ColorColumn" },
     PmenuSel         = { link = "Visual" },
     PmenuSbar        = { link = "Pmenu" },
-    PmenuMatch       = {},
+    PmenuMatch       = { ctermfg = c.cyan, fg = g.cyan },
     PmenuMatchSel    = {},
     PmenuExtra       = { link = "NonText" },
 
@@ -236,7 +236,9 @@ function M.autocmds()
   vim.api.nvim_create_autocmd("ColorScheme", {
     group = group,
     callback = function()
-      if vim.g.colors_name == "serene" then return end
+      if vim.g.colors_name == "serene" then
+        return
+      end
 
       vim.api.nvim_set_hl(0, "TelescopeMatching", { link = "Special" })
       vim.api.nvim_set_hl(0, "TelescopeSelection", { link = "Visual" })
@@ -247,7 +249,9 @@ function M.autocmds()
 end
 
 function M.load()
-  if vim.g.colors_name then vim.cmd("hi clear") end
+  if vim.g.colors_name then
+    vim.cmd("hi clear")
+  end
 
   vim.o.termguicolors = true
   vim.g.colors_name = "serene"

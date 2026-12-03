@@ -3,6 +3,8 @@ return {
   { import = "plugins.presets.personal" },
   -- { import = "plugins.presets.phone" },
 
+  { import = "plugins.fixes.scrolloff" },
+
   {
     "module-bigfile",
     dir = SereneNvim.get_module_dir("bigfile"),
@@ -52,4 +54,22 @@ return {
   --   init = function() vim.g.EasyMotion_do_shade = 0 end,
   --   event = "VeryLazy",
   -- },
+
+  {
+    "preservim/tagbar",
+    lazy = false,
+  },
+  {
+    "nvim-mini/mini.completion",
+    event = "VeryLazy",
+    config = function()
+      require("mini.completion").setup()
+
+      -- NOTE: mini.completion remueve los tags, revisar apply_config
+      vim.opt.complete:append({ "t" })
+
+      -- NOTE: completar clases css
+      vim.opt.iskeyword:append({ "." })
+    end,
+  },
 }

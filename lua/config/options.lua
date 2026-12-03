@@ -81,8 +81,8 @@ vim.opt.ruler = false
 
 vim.opt.foldopen:remove("hor")
 
-vim.opt.complete = "."
-vim.opt.completeopt = { "menu", "menuone", "noinsert", "noselect" }
+vim.opt.complete = { "." }
+vim.opt.completeopt = { "menu", "menuone", "noinsert", "noselect", "fuzzy" }
 
 vim.opt.tabstop = 6
 vim.opt.expandtab = true
