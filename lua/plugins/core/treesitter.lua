@@ -39,53 +39,57 @@ return {
 
       -- HACK: attach not work bufnr
       SereneNvim.bufdo(function(bufnr)
-        if vim.api.nvim_get_current_buf() == bufnr then return end
-        vim.api.nvim_buf_call(bufnr, function() require("nvim-ts-autotag.internal").attach() end)
+        if vim.api.nvim_get_current_buf() == bufnr then
+          return
+        end
+        vim.api.nvim_buf_call(bufnr, function()
+          require("nvim-ts-autotag.internal").attach()
+        end)
       end)
     end,
   },
-  {
-    -- NOTE: a util
-    "aaronik/treewalker.nvim",
-    cmd = "Treewalker",
-    keys = {
-      {
-        "<M-s>",
-        "<cmd>Treewalker Down<cr>",
-        mode = { "n", "x" },
-        desc = "Treewalker Down",
-      },
-      {
-        "<M-w>",
-        "<cmd>Treewalker Up<cr>",
-        mode = { "n", "x" },
-        desc = "Treewalker Up",
-      },
-      {
-        "<M-a>",
-        "<cmd>Treewalker Left<cr>",
-        mode = { "n", "x" },
-        desc = "Treewalker Left",
-      },
-      {
-        "<M-d>",
-        "<cmd>Treewalker Right<cr>",
-        mode = { "n", "x" },
-        desc = "Treewalker Right",
-      },
-      {
-        "<M-q>",
-        "<cmd>Treewalker SwapLeft<cr>",
-        desc = "Treewalker SwapLeft",
-      },
-      {
-        "<M-e>",
-        "<cmd>Treewalker SwapRight<cr>",
-        desc = "Treewalker SwapRight",
-      },
-    },
-    opts = {
-      highlight = false,
-    },
-  },
+  -- {
+  --   -- NOTE: a util
+  --   "aaronik/treewalker.nvim",
+  --   cmd = "Treewalker",
+  --   keys = {
+  --     {
+  --       "<M-s>",
+  --       "<cmd>Treewalker Down<cr>",
+  --       mode = { "n", "x" },
+  --       desc = "Treewalker Down",
+  --     },
+  --     {
+  --       "<M-w>",
+  --       "<cmd>Treewalker Up<cr>",
+  --       mode = { "n", "x" },
+  --       desc = "Treewalker Up",
+  --     },
+  --     {
+  --       "<M-a>",
+  --       "<cmd>Treewalker Left<cr>",
+  --       mode = { "n", "x" },
+  --       desc = "Treewalker Left",
+  --     },
+  --     {
+  --       "<M-d>",
+  --       "<cmd>Treewalker Right<cr>",
+  --       mode = { "n", "x" },
+  --       desc = "Treewalker Right",
+  --     },
+  --     {
+  --       "<M-q>",
+  --       "<cmd>Treewalker SwapLeft<cr>",
+  --       desc = "Treewalker SwapLeft",
+  --     },
+  --     {
+  --       "<M-e>",
+  --       "<cmd>Treewalker SwapRight<cr>",
+  --       desc = "Treewalker SwapRight",
+  --     },
+  --   },
+  --   opts = {
+  --     highlight = false,
+  --   },
+  -- },
 }

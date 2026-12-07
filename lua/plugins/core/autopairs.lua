@@ -7,14 +7,20 @@ return {
         Snacks.toggle
           .new({
             name = "Auto Pairs",
-            get = function() return not require("nvim-autopairs").state.disabled end,
-            set = function(state) require("nvim-autopairs").state.disabled = not state end,
+            get = function()
+              return not require("nvim-autopairs").state.disabled
+            end,
+            set = function(state)
+              require("nvim-autopairs").state.disabled = not state
+            end,
           })
           :map("<leader>op")
       end)
     end,
     opts = {
       check_ts = true,
+      -- mini completion check this
+      map_cr = false,
     },
     config = function(_, opts)
       local npairs = require("nvim-autopairs")
@@ -25,6 +31,10 @@ return {
       npairs.add_rules({
         Rule("$", "$", "typst"):with_cr(),
       })
+
+      -- npairs.add_rules(require("nvim-autopairs.rules.endwise-elixir"))
+      -- npairs.add_rules(require("nvim-autopairs.rules.endwise-lua"))
+      -- npairs.add_rules(require("nvim-autopairs.rules.endwise-ruby"))
     end,
   },
   -- {
