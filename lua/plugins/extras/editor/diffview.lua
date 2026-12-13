@@ -1,10 +1,10 @@
 return {
-  -- NOTE: deprecated
-  "sindrets/diffview.nvim",
+  "dlyongemallo/diffview-plus.nvim",
   cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory" },
   keys = {
-    { "<leader>do", "<cmd>DiffviewOpen<cr>", desc = "DiffviewOpen" },
-    { "<leader>dc", "<cmd>DiffviewClose<cr>", desc = "DiffviewClose" },
+    { "<leader>do", "<cmd>DiffviewToggle<cr>", desc = "DiffviewToggle" },
+    -- { "<leader>do", "<cmd>DiffviewOpen<cr>", desc = "DiffviewOpen" },
+    -- { "<leader>dc", "<cmd>DiffviewClose<cr>", desc = "DiffviewClose" },
     {
       "<leader>dh",
       "<cmd>DiffviewFileHistory<cr>",
@@ -13,7 +13,7 @@ return {
     {
       "<leader>dH",
       "<cmd>DiffviewFileHistory %<cr>",
-      desc = "DiffviewFileHistory",
+      desc = "DiffviewFileHistory Current File",
     },
   },
   opts = {
@@ -21,7 +21,7 @@ return {
     signs = {
       fold_closed = "> ",
       fold_open = "v ",
-      done = "✓",
+      -- done = "✓",
     },
     view = {
       merge_tool = {
@@ -40,15 +40,15 @@ return {
         vim.opt_local.list = false
       end,
     },
-    keymaps = {
-      view = {
-        ["[x"] = false,
-        ["]x"] = false,
-      },
-      file_panel = {
-        ["[x"] = false,
-        ["]x"] = false,
-      },
-    },
+    -- keymaps = {
+    --   view = {
+    --     ["[x"] = false,
+    --     ["]x"] = false,
+    --   },
+    --   file_panel = {
+    --     ["[x"] = false,
+    --     ["]x"] = false,
+    --   },
+    -- },
   },
 }

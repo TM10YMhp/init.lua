@@ -1,3 +1,4 @@
+-- TODO: usar fzf y snacks
 return {
   -- { import = "plugins.presets.vscode" },
   { import = "plugins.presets.personal" },
@@ -15,13 +16,14 @@ return {
       size = SereneNvim.config.bigfile_size,
     },
   },
-  {
-    "module-injections",
-    dir = SereneNvim.get_module_dir("injections"),
-    lazy = false,
-    main = "injections",
-    opts = {},
-  },
+  -- TODO: probar rendimiento
+  -- {
+  --   "module-injections",
+  --   dir = SereneNvim.get_module_dir("injections"),
+  --   lazy = false,
+  --   main = "injections",
+  --   opts = {},
+  -- },
   {
     "module-fix-auto-scroll",
     dir = SereneNvim.get_module_dir("fix-auto-scroll"),
