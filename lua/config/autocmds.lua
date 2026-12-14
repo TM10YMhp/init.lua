@@ -23,7 +23,9 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "cpp" },
-  callback = function() vim.opt_local.iskeyword:remove({ "-" }) end,
+  callback = function()
+    vim.opt_local.iskeyword:remove({ "-" })
+  end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -43,7 +45,9 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
   group = augroup_create("checktime"),
   desc = "Check if we need to reload the file",
   callback = function()
-    if vim.o.buftype ~= "nofile" then vim.cmd("checktime") end
+    if vim.o.buftype ~= "nofile" then
+      vim.cmd("checktime")
+    end
   end,
 })
 
@@ -103,3 +107,57 @@ vim.api.nvim_create_autocmd("FileType", {
 --     vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
 --   end,
 -- })
+
+local paths = {
+  vim.fn.stdpath("config"),
+  "~/projects_test/java_game",
+}
+vim.api.nvim_create_autocmd("BufEnter", {
+  callback = function(args)
+    local buf = args.buf
+
+    -- ignorar buffers especiales (terminales, quickfix, prompts)
+    if vim.bo[buf].buftype ~= "" then
+      return
+    end
+
+    -- -- ignorar ventanas flotantes
+    -- local win_config = vim.api.nvim_win_get_config(0)
+    -- if win_config.relative ~= "" then
+    --   return
+    -- end
+    --
+    -- -- ignorar filetypes en lista negra
+    -- local ignored_filetypes = {
+    --   help = true,
+    --   gitcommit = true,
+    --   snacks_dashboard = true,
+    --   alpha = true,
+    --   oil = true,
+    -- }
+    -- if ignored_filetypes[vim.bo[buf].filetype] then
+    --   return
+    -- end
+    --
+    -- -- ignorar buffers sin nombre o con protocolos virtuales (oil://, fugitive://)
+    -- local file_path = vim.api.nvim_buf_get_name(buf)
+    -- if file_path == "" or file_path:match("^%w+://") then
+    --   return
+    -- end
+
+    local file_path = vim.api.nvim_buf_get_name(buf)
+    if file_path == "" then
+      return
+    end
+
+    file_path = vim.fs.normalize(file_path)
+
+    for _, raw_path in ipairs(paths) do
+      local path = vim.fs.normalize(raw_path) .. "/"
+      if vim.startswith(file_path, path) then
+        vim.api.nvim_set_current_dir(path)
+        return true -- once
+      end
+    end
+  end,
+})
