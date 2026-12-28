@@ -43,7 +43,8 @@ return {
         -- formatter = "path.dirname_first",
       },
       winopts = {
-        treesitter = { enabled = false },
+        -- TODO: habilitado es mas rapido el preview
+        -- treesitter = { enabled = false },
         border = "single",
         preview = {
           border = "single",
@@ -81,7 +82,9 @@ return {
                 focus = true,
               })
             end,
-            header = function(opts) return "focus file" end,
+            header = function(opts)
+              return "focus file"
+            end,
             desc = "focus-file",
           },
         },
@@ -118,7 +121,9 @@ return {
         multiline = false,
         fzf_opts = { ["--wrap"] = false },
         sort = function(t)
-          table.sort(t, function(a, b) return a.severity < b.severity end)
+          table.sort(t, function(a, b)
+            return a.severity < b.severity
+          end)
           return t
         end,
       },

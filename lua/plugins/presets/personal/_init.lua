@@ -1,5 +1,5 @@
 return {
-  { import = "plugins.extras.util.any_jump" },
+  -- { import = "plugins.extras.util.any_jump" },
   -- { import = "plugins.extras.editor.csvview" },
   { import = "plugins.extras.editor.diffview" },
   { import = "plugins.extras.editor.gitsigns" },

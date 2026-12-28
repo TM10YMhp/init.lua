@@ -111,6 +111,11 @@ vim.api.nvim_create_autocmd("FileType", {
 local paths = {
   vim.fn.stdpath("config"),
   "~/projects_test/java_game",
+  "~/CLionProjects/learncpp",
+  "~/projects_extras/c_projects",
+  "~/projects_extras/python_uv",
+  "~/projects_extras/run_vscode",
+  "~/projects_extras/typst_senati",
 }
 vim.api.nvim_create_autocmd("BufEnter", {
   callback = function(args)
